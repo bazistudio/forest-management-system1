@@ -2,20 +2,30 @@ import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext();
 
+export const ROLES = {
+  ADMIN: 'ADMIN',
+  OFFICER: 'OFFICER',
+  FIELD_STAFF: 'FIELD_STAFF'
+};
+
 export const AuthProvider = ({ children }) => {
-  const [isLoggedIn, setIsLoggedIn] = useState(true); // Default to true for demo
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   const [user, setUser] = useState({
     name: 'Ahmed Hassan',
-    role: 'Senior Forest Officer',
+    role: ROLES.ADMIN, // Default to ADMIN for demo versatility
     division: 'Northern Range Division',
     avatar: 'https://i.pravatar.cc/150?u=ahmed'
   });
 
-  const login = () => setIsLoggedIn(true);
+  const login = (role = ROLES.OFFICER) => {
+    setIsLoggedIn(true);
+    setUser(prev => ({ ...prev, role }));
+  };
+  
   const logout = () => setIsLoggedIn(false);
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, user, login, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn, user, login, logout, ROLES }}>
       {children}
     </AuthContext.Provider>
   );
