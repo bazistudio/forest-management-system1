@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Color: #6a994e */
+  --color-primary-50: #f1f7ed;
+  --color-primary-100: #e3efdb;
+  --color-primary-200: #c7dfb7;
+  --color-primary-300: #abcd93;
+  --color-primary-400: #8fb970;
+  --color-primary-500: #6a994e;
+  --color-primary-600: #57823f;
+  --color-primary-700: #446531;
+  --color-primary-800: #324924;
+  --color-primary-900: #202d16;
+  
+  --color-primary: var(--color-primary-500);
+  --color-primary-hover: var(--color-primary-600);
+  
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+  html {
+    font-family: var(--font-inter);
+    @apply antialiased text-slate-900 bg-slate-50 selection:bg-primary-100 selection:text-primary-900;
+  }
+
+  body {
+    @apply m-0 p-0 min-h-screen text-slate-700;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-900 font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-white rounded-lg font-semibold transition-all hover:bg-primary-hover active:scale-[0.98] shadow-sm hover:shadow-md disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-slate-400;
+  }
+
+  .stat-card {
+    @apply p-6 flex flex-col gap-2 bg-white border border-slate-200 rounded-xl hover:border-primary/30 transition-colors;
+  }
+  
+  /* Readability helper for small text */
+  .text-pro-label {
+    @apply text-[10px] font-black uppercase tracking-[0.1em] text-slate-500;
+  }
+}
