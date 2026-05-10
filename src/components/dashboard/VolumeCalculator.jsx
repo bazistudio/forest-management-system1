@@ -2,7 +2,10 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { FaCalculator, FaTree, FaCheckCircle, FaHashtag, FaSearch } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions, Transition } from '@headlessui/react';
+<<<<<<< HEAD
 import { TREE_FORMULAS } from '../../constants/formulas';
+=======
+>>>>>>> 7970ef44f2eb74e676ae0acf6241d77bb5b3e96c
 
 const treeTypes = ["Type A (Commercial)", "Type B (Protected)", "Type C (Social)"];
 const locationTypes = ["Canal Side", "Road Side", "Forest Range"];
@@ -48,7 +51,14 @@ const VolumeCalculator = () => {
   }, [query]);
 
   const calculateResults = (girth, age) => {
+<<<<<<< HEAD
     return TREE_FORMULAS.calculateVolume(girth, age);
+=======
+    const total = parseFloat((Math.pow(girth / 4, 2) * (age * 0.15)).toFixed(3));
+    const timber = parseFloat((total * 0.75).toFixed(3));
+    const fuelwood = parseFloat((total - timber).toFixed(3));
+    return { timber, fuelwood, total };
+>>>>>>> 7970ef44f2eb74e676ae0acf6241d77bb5b3e96c
   };
 
   const getRandomStatus = () => {
